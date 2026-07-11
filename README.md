@@ -45,6 +45,17 @@ export OPENROUTER_MODEL="nvidia/nemotron-3-ultra-550b-a55b:free"
 export PORT=3000
 ```
 
+## Deploy on Vercel
+
+The repository includes Vercel-native functions at `/api/locations` and `/api/plan`. Connect the GitHub repository to Vercel, then add these variables under **Project Settings → Environment Variables**:
+
+```env
+OPENROUTER_API_KEY=your_new_openrouter_key
+OPENROUTER_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
+```
+
+Redeploy after saving the variables. `vercel.json` allows up to 60 seconds for Nemotron generation. Do not add `PORT` on Vercel; the platform manages the function runtime.
+
 ## Test
 
 ```bash
