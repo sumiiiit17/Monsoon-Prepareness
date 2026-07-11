@@ -1,0 +1,12 @@
+{
+  "name": "monsoon-saathi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live weather-aware monsoon preparedness assistant powered by NVIDIA Nemotron through OpenRouter.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

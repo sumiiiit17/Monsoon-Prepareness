@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Live weather-aware, AI-powered monsoon preparedness plans for families and communities." />
+    <title>Monsoon Saathi — Weather-ready, together</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#planner">Skip to planner</a>
+    <div class="rain-texture" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Monsoon Saathi home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Monsoon <b>Saathi</b></span>
+      </a>
+      <div class="header-meta">
+        <span class="live-pill"><i></i> Live forecast</span>
+        <span class="powered">Powered by Nemotron</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="kicker"><span>☂</span> Your monsoon readiness companion</div>
+          <h1 id="hero-title">Ready <em>before</em><br />the rain arrives.</h1>
+          <p>Live weather meets personal context to turn uncertainty into a clear, practical safety plan for everyone at home.</p>
+          <div class="trust-row" aria-label="Product capabilities">
+            <span>◉ Live weather</span><span>✦ AI-personalized</span><span>अ Multilingual</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div>
+          <div class="cloud cloud-back">☁</div><div class="cloud cloud-front">☁</div>
+          <div class="rain-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="signal-card"><span class="signal-icon">⌁</span><div><small>GUIDANCE THAT ADAPTS</small><strong>Before · During · After</strong></div></div>
+        </div>
+      </section>
+
+      <section class="planner-shell" id="planner" aria-labelledby="planner-title">
+        <div class="planner-intro">
+          <span class="step-number">01</span>
+          <div><p class="section-kicker">Tell us about your day</p><h2 id="planner-title">Build my readiness plan</h2></div>
+          <p>About 45 seconds <span>→</span> a plan built for your household</p>
+        </div>
+
+        <form id="planForm" novalidate>
+          <div class="form-section location-section">
+            <label for="locationInput">Your location <span>Required for live weather</span></label>
+            <div class="location-control">
+              <span class="input-icon">⌖</span>
+              <input id="locationInput" type="search" placeholder="Search city or district…" autocomplete="off" required aria-describedby="locationHint" aria-expanded="false" aria-controls="locationResults" />
+              <button type="button" id="useLocation" class="locate-button">Use my location</button>
+            </div>
+            <div id="locationResults" class="location-results" role="listbox" hidden></div>
+            <small id="locationHint">We use your coordinates only to fetch the current forecast. Nothing is stored.</small>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">People at home
+              <div class="number-control"><button type="button" data-step="-1" aria-label="Remove one person">−</button><output id="householdOutput">3</output><button type="button" data-step="1" aria-label="Add one person">+</button></div>
+              <input type="hidden" id="householdSize" value="3" />
+            </label>
+            <label class="field">Home type
+              <select id="homeType"><option>Apartment</option><option>Independent house</option><option>Ground-floor home</option><option>Informal settlement</option><option>Temporary shelter</option></select>
+            </label>
+            <label class="field">Usual travel
+              <select id="travelMode"><option value="public-transport">Public transport</option><option value="walking">Walking</option><option value="two-wheeler">Two-wheeler</option><option value="car">Car</option><option value="staying-home">Staying home</option></select>
+            </label>
+            <label class="field">Plan for
+              <select id="phase"><option value="auto">Auto-detect from weather</option><option value="before">Before heavy rain</option><option value="during">During severe weather</option><option value="after">After the rain</option></select>
+            </label>
+            <label class="field">Plan language
+              <select id="language"><option>English</option><option>हिन्दी</option><option>मराठी</option><option>বাংলা</option><option>தமிழ்</option><option>తెలుగు</option></select>
+            </label>
+            <fieldset class="field household-needs">
+              <legend>Who needs extra care?</legend>
+              <div class="toggle-row">
+                <label><input type="checkbox" id="hasChildren" /><span>Children</span></label>
+                <label><input type="checkbox" id="hasSeniors" /><span>Seniors</span></label>
+                <label><input type="checkbox" id="hasPets" /><span>Pets</span></label>
+              </div>
+            </fieldset>
+            <label class="field wide">Medical or accessibility needs <span class="optional">Optional</span>
+              <input id="medicalNeeds" maxlength="300" placeholder="e.g. insulin refrigeration, wheelchair access" />
+            </label>
+            <label class="field wide">Anything else about your routine? <span class="optional">Optional</span>
+              <input id="notes" maxlength="500" placeholder="e.g. school pickup at 3 PM, basement parking, daily commute" />
+            </label>
+          </div>
+
+          <div class="form-footer">
+            <p><span>●</span> Uses live Open-Meteo forecast data</p>
+            <button class="primary-button" id="generateButton" type="submit"><span>Generate my safety plan</span><b>→</b></button>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div class="results-heading">
+          <div><p class="section-kicker">Your live readiness dashboard</p><h2 id="resultHeadline">Your plan</h2><p id="resultSummary"></p></div>
+          <div class="result-actions"><button id="copyPlan" class="secondary-button">Copy plan</button><button id="printPlan" class="secondary-button">Print</button></div>
+        </div>
+
+        <article id="riskBanner" class="risk-banner">
+          <div class="risk-symbol"><span>!</span></div>
+          <div class="risk-copy"><small>FORECAST-BASED READINESS SIGNAL</small><h3><span id="riskLevel">—</span> · <span id="riskLabel">—</span></h3><p id="riskReasons"></p></div>
+          <div class="updated"><span class="pulse"></span> Updated <time id="updatedAt">just now</time></div>
+        </article>
+        <p class="official-note">This is an AI-assisted readiness signal, not an official warning. Follow IMD, NDMA, and local authorities for emergency instructions.</p>
+
+        <div class="weather-grid" aria-label="Live weather summary">
+          <article><span class="weather-icon">☂</span><small>NEXT 24H RAIN</small><strong id="rain24">—</strong><em>mm forecast</em></article>
+          <article><span class="weather-icon">◉</span><small>RAIN CHANCE</small><strong id="rainChance">—</strong><em>peak probability</em></article>
+          <article><span class="weather-icon">≋</span><small>MAX WIND</small><strong id="maxWind">—</strong><em>km/h</em></article>
+          <article><span class="weather-icon">°</span><small>RIGHT NOW</small><strong id="temperature">—</strong><em id="humidity">temperature</em></article>
+        </div>
+
+        <div id="forecastStrip" class="forecast-strip"></div>
+
+        <div class="timeline-heading"><span class="step-number">02</span><div><p class="section-kicker">Your action timeline</p><h2>What to do, and when</h2></div><span id="modelBadge" class="model-badge">AI generated</span></div>
+        <div class="timeline-grid">
+          <article class="phase-card before"><div class="phase-top"><span>BEFORE</span><i>Prepare</i></div><h3>Get ahead of the rain</h3><ul id="beforeList"></ul></article>
+          <article class="phase-card during"><div class="phase-top"><span>DURING</span><i>Stay safe</i></div><h3>When weather worsens</h3><ul id="duringList"></ul></article>
+          <article class="phase-card after"><div class="phase-top"><span>AFTER</span><i>Recover</i></div><h3>Return with care</h3><ul id="afterList"></ul></article>
+        </div>
+
+        <div class="guidance-grid">
+          <article class="checklist-card"><div class="card-title"><span>✓</span><div><p class="section-kicker">Ready bag</p><h3>Emergency checklist</h3></div><em id="checkProgress">0 / 0 packed</em></div><div id="emergencyList" class="check-list"></div></article>
+          <div class="stacked-cards">
+            <article><div class="mini-title"><span>↗</span><h3>Travel advisory</h3></div><ul id="travelList"></ul></article>
+            <article><div class="mini-title"><span>⌂</span><h3>Household care</h3></div><ul id="familyList"></ul></article>
+            <article><div class="mini-title"><span>✚</span><h3>Verified help</h3></div><ul id="helpList"></ul></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Monsoon <b>Saathi</b></span></div>
+      <p>Preparedness guidance, powered by live weather and NVIDIA Nemotron.</p>
+      <p class="footer-note">In immediate danger, contact local emergency services. Never enter floodwater or touch fallen electrical lines.</p>
+    </footer>
+  </body>
+</html>
